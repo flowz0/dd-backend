@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import blogRoutes from "./routes/blogRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import viewRoutes from "./routes/viewRoutes.js";
 import { connectDB } from "./config/db.js";
 
 dotenv.config();
@@ -14,7 +15,7 @@ const PORT = process.env.PORT || 5001;
 
 // middleware
 app.use(cors({
-  origin: "https://www.ductdaddykc.com",
+  origin: "http://localhost:3000",
   credentials: true,
 }));
 app.use(express.json()); // parse JSON bodies: req.body
@@ -23,6 +24,7 @@ app.use(cookieParser());
 app.use("/api/blogs", blogRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/views", viewRoutes);
 
 connectDB().then(() => {
   app.listen(PORT, () => {
